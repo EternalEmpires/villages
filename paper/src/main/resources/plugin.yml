@@ -1,0 +1,6 @@
+name: villages
+main: net.eternalempires.villages.paper.VillagesPaper
+version: %version%
+api-version: 1.20
+author: Jonas Schnell
+description: Villages plugin for the EternalEmpires Minecraft server
