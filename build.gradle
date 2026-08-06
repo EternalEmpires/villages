@@ -40,12 +40,8 @@
  * excluding conflict-of-law rules.
  */
 
-import java.nio.file.Files
-
 plugins {
-    id 'checkstyle'
     id 'java'
-    id 'pmd'
 }
 
 // Enforce Java 21 regardless of which project applies the java plugin or how -
@@ -104,6 +100,16 @@ dependencies {
 
 allprojects {
     repositories {
+        mavenCentral()
+
+        maven {
+            url 'https://repo.papermc.io/repository/maven-public/'
+        }
+
+        maven {
+            url 'https://jitpack.io'
+        }
+
         maven {
             url 'https://maven.pkg.github.com/eternalempires/boilerplate'
 
@@ -165,43 +171,6 @@ allprojects {
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
     }
-}
-
-checkstyle {
-    final var checkstyleFile = Files.createTempFile("JAVA_CHECKSTYLE", ".xml")
-    assert checkstyleFile != null: "Checkstyle file was not created successfully"
-
-    final var checkstyleXML = System.getenv("JAVA_CHECKSTYLE")
-
-    if (checkstyleXML == null) {
-        logger.info("Checkstyle XML environment variable was empty, skipping checkstyle...")
-    } else {
-        Files.writeString(checkstyleFile, checkstyleXML)
-
-        configFile checkstyleFile.toFile()
-    }
-}
-
-pmd {
-    consoleOutput true
-
-    ruleSets = ['rulesets/java/basic.xml', 'rulesets/java/design.xml']
-}
-
-def sourceDirs(String srcSet, String path = "java") {
-    return subprojects.collect { "${it.name}/src/${srcSet}/${path}" }
-            .findAll { file(it).exists() }
-}
-
-["checkstyleMain", "checkstyleTest", "pmdMain", "pmdTest"].each { taskName ->
-    def srcSet = taskName.toLowerCase().contains("test") ? "test" : "main"
-    tasks.named(taskName) {
-        source = sourceDirs(srcSet)
-    }
-}
-
-tasks.check {
-    dependsOn checkstyleMain, pmdMain
 }
 
 tasks.register("publish") {

@@ -57,8 +57,9 @@ dependencies {
     compileOnly 'org.incendo:cloud-annotations:2.0.0-rc.2'
     compileOnly 'org.incendo:cloud-minecraft-extras:2.0.0-beta.14'
     compileOnly 'org.projectlombok:lombok:1.18.36'
-    compileOnly 'net.eternalempires:multilanguage-api:1.1.5'
-    compileOnly 'net.eternalempires:boilerplate-api:1.1.4'
+    compileOnly 'net.eternalempires:multilanguage-api:0.1.0'
+    compileOnly 'net.eternalempires:boilerplate-api:0.1.0'
+    compileOnly 'net.eternalempires:boilerplate-api-paper:0.1.0'
     compileOnly 'com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.4'
 
     annotationProcessor 'org.projectlombok:lombok:1.18.36'

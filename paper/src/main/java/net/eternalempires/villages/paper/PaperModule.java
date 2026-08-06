@@ -44,7 +44,7 @@ package net.eternalempires.villages.paper;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
-import net.eternalempires.boilerplate.providers.MorphiaModuleProvider;
+import net.eternalempires.boilerplate.api.morphia.MorphiaModule;
 import org.bukkit.plugin.Plugin;
 
 import javax.inject.Named;
@@ -62,7 +62,8 @@ public class PaperModule extends AbstractModule {
     public void configure() {
         bind(Plugin.class).toInstance(plugin);
 
-        install(new MorphiaModuleProvider(provideDataFolder()).get());
+        MorphiaModule.initialize(provideDataFolder());
+        install(MorphiaModule.getInstance());
     }
 
     @Provides
